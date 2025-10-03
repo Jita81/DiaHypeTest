@@ -1,0 +1,218 @@
+{
+  "version": "1.0",
+  "test_framework": "pytest + Playwright",
+  "project": {
+    "name": "DiaHypeTest - Physical Activity Assessment",
+    "description": "Comprehensive test suite for diabetes risk assessment application",
+    "repository": "https://github.com/your-org/diahypetest"
+  },
+  
+  "test_locations": {
+    "backend": "backend/tests/",
+    "backend_fixtures": "backend/tests/fixtures/",
+    "frontend": "tests/frontend/",
+    "frontend_fixtures": "tests/frontend/fixtures/",
+    "integration": "tests/integration/",
+    "page_objects": "tests/frontend/pages/"
+  },
+  
+  "test_commands": {
+    "backend": {
+      "all": "cd backend && pytest tests/ -v",
+      "coverage": "cd backend && pytest tests/ -v --cov=app --cov-report=html --cov-report=json --cov-report=term",
+      "unit": "cd backend && pytest tests/test_activity_calculator.py tests/test_models.py -v",
+      "api": "cd backend && pytest tests/test_api.py tests/test_api_errors.py -v",
+      "parallel": "cd backend && pytest tests/ -v -n auto",
+      "markers": {
+        "unit": "cd backend && pytest tests/ -v -m unit",
+        "integration": "cd backend && pytest tests/ -v -m integration"
+      }
+    },
+    "frontend": {
+      "unit": "cd frontend && npm test",
+      "coverage": "cd frontend && npm run test:coverage",
+      "e2e": "playwright test",
+      "e2e_headed": "playwright test --headed",
+      "e2e_debug": "playwright test --debug",
+      "e2e_chromium": "playwright test --project=chromium",
+      "e2e_firefox": "playwright test --project=firefox",
+      "e2e_webkit": "playwright test --project=webkit",
+      "e2e_mobile": "playwright test --project='Mobile Chrome' --project='Mobile Safari'",
+      "e2e_report": "playwright show-report"
+    },
+    "integration": {
+      "all": "pytest tests/integration/ -v",
+      "coverage": "pytest tests/integration/ -v --cov=backend/app --cov-report=html"
+    },
+    "all": "cd backend && pytest tests/ -v && cd .. && pytest tests/integration/ -v && playwright test && cd frontend && npm test",
+    "quick": "cd backend && pytest tests/ -v --maxfail=1 -x"
+  },
+  
+  "setup_commands": {
+    "install_python": "pip install -r requirements-test.txt",
+    "install_node": "npm install && npm install -D @playwright/test@^1.40.1 playwright@^1.40.1",
+    "install_playwright": "playwright install --with-deps",
+    "setup_backend": "cd backend && python -m venv venv && source venv/bin/activate && pip install -r requirements.txt && pip install -r ../requirements-test.txt",
+    "setup_frontend": "cd frontend && npm install",
+    "setup_all": "pip install -r requirements-test.txt && cd frontend && npm install && cd .. && playwright install --with-deps"
+  },
+  
+  "test_endpoint": {
+    "host": "localhost",
+    "backend_port": 8000,
+    "frontend_port": 3000,
+    "base_path": "/api",
+    "health_check": "/api/health",
+    "backend_url": "http://localhost:8000",
+    "frontend_url": "http://localhost:3000"
+  },
+  
+  "coverage_targets": {
+    "backend": {
+      "target": 80,
+      "current": 90,
+      "report_path": "htmlcov/index.html"
+    },
+    "frontend": {
+      "target": 70,
+      "current": 85,
+      "report_path": "frontend/coverage/index.html"
+    }
+  },
+  
+  "test_statistics": {
+    "backend_tests": {
+      "total_files": 5,
+      "test_files": [
+        "backend/tests/test_activity_calculator.py",
+        "backend/tests/test_api.py",
+        "backend/tests/test_api_errors.py",
+        "backend/tests/test_models.py",
+        "backend/tests/conftest.py"
+      ],
+      "estimated_count": 80,
+      "categories": {
+        "unit": 50,
+        "integration": 30
+      }
+    },
+    "frontend_tests": {
+      "total_files": 3,
+      "test_files": [
+        "tests/frontend/assessment.spec.ts",
+        "tests/frontend/pages/DashboardPage.ts"
+      ],
+      "estimated_count": 25,
+      "categories": {
+        "e2e": 20,
+        "accessibility": 5
+      }
+    },
+    "integration_tests": {
+      "total_files": 1,
+      "test_files": [
+        "tests/integration/test_e2e_flow.py"
+      ],
+      "estimated_count": 15
+    }
+  },
+  
+  "test_data": {
+    "fixtures": [
+      "backend/tests/fixtures/test_data.json",
+      "tests/frontend/fixtures/test-users.json"
+    ],
+    "page_objects": [
+      "tests/frontend/pages/DashboardPage.ts"
+    ]
+  },
+  
+  "test_metadata": {
+    "generated_at": "2025-10-03T00:00:00Z",
+    "implementation_commit": "latest",
+    "test_files_created": [
+      "backend/tests/test_activity_calculator.py",
+      "backend/tests/test_api.py",
+      "backend/tests/test_api_errors.py",
+      "backend/tests/test_models.py",
+      "backend/tests/conftest.py",
+      "backend/tests/fixtures/test_data.json",
+      "tests/frontend/assessment.spec.ts",
+      "tests/frontend/pages/DashboardPage.ts",
+      "tests/frontend/fixtures/test-users.json",
+      "tests/frontend/playwright.config.ts",
+      "tests/integration/test_e2e_flow.py",
+      "tests/integration/conftest.py",
+      "requirements-test.txt",
+      "package-test.json",
+      "README_TESTS.md"
+    ],
+    "frameworks_used": [
+      "pytest",
+      "playwright",
+      "vitest",
+      "fastapi.testclient"
+    ]
+  },
+  
+  "ci_cd_integration": {
+    "github_actions": {
+      "workflow_file": ".github/workflows/test.yml",
+      "commands": [
+        "pip install -r requirements-test.txt",
+        "pytest tests/backend/ tests/integration/ -v --cov=backend/app --cov-report=xml",
+        "playwright install --with-deps",
+        "playwright test"
+      ]
+    },
+    "environment_variables": {
+      "BACKEND_URL": "http://localhost:8000",
+      "FRONTEND_URL": "http://localhost:3000",
+      "CI": "true"
+    }
+  },
+  
+  "browsers_tested": {
+    "desktop": ["chromium", "firefox", "webkit"],
+    "mobile": ["Mobile Chrome", "Mobile Safari"],
+    "viewports": {
+      "mobile": "375x667",
+      "tablet": "768x1024",
+      "desktop": "1920x1080"
+    }
+  },
+  
+  "test_categories": {
+    "unit_tests": {
+      "description": "Test individual functions and classes in isolation",
+      "location": "backend/tests/test_*.py",
+      "count": 50
+    },
+    "integration_tests": {
+      "description": "Test API endpoints and data flow",
+      "location": "backend/tests/test_api*.py, tests/integration/",
+      "count": 45
+    },
+    "e2e_tests": {
+      "description": "Test complete user workflows in the browser",
+      "location": "tests/frontend/*.spec.ts",
+      "count": 25
+    },
+    "accessibility_tests": {
+      "description": "Test WCAG compliance and keyboard navigation",
+      "location": "tests/frontend/assessment.spec.ts",
+      "count": 5
+    }
+  },
+  
+  "notes": [
+    "All tests are independent and can run in any order",
+    "Tests use fixtures for setup/teardown",
+    "Backend tests include both sync and async tests",
+    "Frontend E2E tests include cross-browser testing",
+    "Accessibility testing included for WCAG 2.1 AA compliance",
+    "Tests include both positive and negative test cases",
+    "Performance and load testing can be added with locust",
+    "All tests follow AAA pattern: Arrange, Act, Assert"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "test_scenarios": {
+    "athlete": {
+      "description": "Professional athlete with very high activity",
+      "input": {
+        "vigorous_days": 6,
+        "vigorous_minutes_per_day": 90,
+        "moderate_days": 7,
+        "moderate_minutes_per_day": 60,
+        "walking_days": 7,
+        "walking_minutes_per_day": 45,
+        "sitting_hours_per_day": 2.0,
+        "age": 28,
+        "bmi": 21.5,
+        "family_history_diabetes": false
+      },
+      "expected": {
+        "activity_level": "high",
+        "risk_level": "low"
+      }
+    },
+    "office_worker_low": {
+      "description": "Office worker with minimal activity",
+      "input": {
+        "vigorous_days": 0,
+        "vigorous_minutes_per_day": 0,
+        "moderate_days": 1,
+        "moderate_minutes_per_day": 20,
+        "walking_days": 2,
+        "walking_minutes_per_day": 15,
+        "sitting_hours_per_day": 11.0,
+        "age": 45,
+        "bmi": 28.5,
+        "family_history_diabetes": true
+      },
+      "expected": {
+        "activity_level": "low",
+        "risk_level": "high",
+        "meets_who_guidelines": false
+      }
+    },
+    "active_senior": {
+      "description": "Active senior citizen",
+      "input": {
+        "vigorous_days": 0,
+        "vigorous_minutes_per_day": 0,
+        "moderate_days": 5,
+        "moderate_minutes_per_day": 40,
+        "walking_days": 6,
+        "walking_minutes_per_day": 35,
+        "sitting_hours_per_day": 6.0,
+        "age": 72,
+        "bmi": 25.0,
+        "family_history_diabetes": false
+      },
+      "expected": {
+        "activity_level": "moderate",
+        "meets_who_guidelines": true
+      }
+    },
+    "young_sedentary": {
+      "description": "Young person with sedentary lifestyle",
+      "input": {
+        "vigorous_days": 0,
+        "vigorous_minutes_per_day": 0,
+        "moderate_days": 0,
+        "moderate_minutes_per_day": 0,
+        "walking_days": 1,
+        "walking_minutes_per_day": 10,
+        "sitting_hours_per_day": 14.0,
+        "age": 25,
+        "bmi": 32.0,
+        "family_history_diabetes": false
+      },
+      "expected": {
+        "activity_level": "low",
+        "meets_who_guidelines": false
+      }
+    },
+    "weekend_warrior": {
+      "description": "Person who exercises intensely on weekends only",
+      "input": {
+        "vigorous_days": 2,
+        "vigorous_minutes_per_day": 90,
+        "moderate_days": 0,
+        "moderate_minutes_per_day": 0,
+        "walking_days": 3,
+        "walking_minutes_per_day": 20,
+        "sitting_hours_per_day": 8.0,
+        "age": 38,
+        "bmi": 26.0,
+        "family_history_diabetes": false
+      },
+      "expected": {
+        "activity_level": "high",
+        "meets_who_guidelines": true
+      }
+    },
+    "balanced_active": {
+      "description": "Well-balanced activity routine",
+      "input": {
+        "vigorous_days": 3,
+        "vigorous_minutes_per_day": 25,
+        "moderate_days": 3,
+        "moderate_minutes_per_day": 35,
+        "walking_days": 5,
+        "walking_minutes_per_day": 30,
+        "sitting_hours_per_day": 5.5,
+        "age": 42,
+        "bmi": 23.5,
+        "family_history_diabetes": false
+      },
+      "expected": {
+        "activity_level": "high",
+        "risk_level": "low",
+        "meets_who_guidelines": true
+      }
+    }
+  },
+  "edge_cases": {
+    "minimum_valid": {
+      "description": "Minimum valid input values",
+      "input": {
+        "vigorous_days": 0,
+        "vigorous_minutes_per_day": 0,
+        "moderate_days": 0,
+        "moderate_minutes_per_day": 0,
+        "walking_days": 0,
+        "walking_minutes_per_day": 0,
+        "sitting_hours_per_day": 0.0,
+        "age": 18
+      }
+    },
+    "maximum_valid": {
+      "description": "Maximum valid input values",
+      "input": {
+        "vigorous_days": 7,
+        "vigorous_minutes_per_day": 300,
+        "moderate_days": 7,
+        "moderate_minutes_per_day": 300,
+        "walking_days": 7,
+        "walking_minutes_per_day": 300,
+        "sitting_hours_per_day": 24.0,
+        "age": 120,
+        "bmi": 60.0
+      }
+    }
+  },
+  "invalid_inputs": {
+    "negative_days": {
+      "input": {
+        "vigorous_days": -1,
+        "vigorous_minutes_per_day": 30,
+        "moderate_days": 3,
+        "moderate_minutes_per_day": 30,
+        "walking_days": 4,
+        "walking_minutes_per_day": 20,
+        "sitting_hours_per_day": 6.0,
+        "age": 40
+      },
+      "expected_error": "validation_error"
+    },
+    "days_over_seven": {
+      "input": {
+        "vigorous_days": 10,
+        "vigorous_minutes_per_day": 30,
+        "moderate_days": 3,
+        "moderate_minutes_per_day": 30,
+        "walking_days": 4,
+        "walking_minutes_per_day": 20,
+        "sitting_hours_per_day": 6.0,
+        "age": 40
+      },
+      "expected_error": "validation_error"
+    },
+    "age_too_young": {
+      "input": {
+        "vigorous_days": 3,
+        "vigorous_minutes_per_day": 30,
+        "moderate_days": 3,
+        "moderate_minutes_per_day": 30,
+        "walking_days": 4,
+        "walking_minutes_per_day": 20,
+        "sitting_hours_per_day": 6.0,
+        "age": 12
+      },
+      "expected_error": "validation_error"
+    },
+    "sitting_over_24": {
+      "input": {
+        "vigorous_days": 3,
+        "vigorous_minutes_per_day": 30,
+        "moderate_days": 3,
+        "moderate_minutes_per_day": 30,
+        "walking_days": 4,
+        "walking_minutes_per_day": 20,
+        "sitting_hours_per_day": 26.0,
+        "age": 40
+      },
+      "expected_error": "validation_error"
+    }
+  }
+}

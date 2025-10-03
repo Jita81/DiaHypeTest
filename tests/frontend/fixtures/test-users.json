@@ -1,0 +1,120 @@
+{
+  "testUsers": {
+    "highActivity": {
+      "name": "High Activity User",
+      "data": {
+        "vigorousDays": 4,
+        "vigorousMinutes": 35,
+        "moderateDays": 3,
+        "moderateMinutes": 40,
+        "walkingDays": 5,
+        "walkingMinutes": 30,
+        "sittingHours": 5,
+        "age": 32,
+        "bmi": 22.8,
+        "familyHistory": false
+      },
+      "expectedResults": {
+        "activityLevel": "high",
+        "riskLevel": "low",
+        "meetsGuidelines": true
+      }
+    },
+    "lowActivity": {
+      "name": "Low Activity User",
+      "data": {
+        "vigorousDays": 0,
+        "vigorousMinutes": 0,
+        "moderateDays": 1,
+        "moderateMinutes": 15,
+        "walkingDays": 2,
+        "walkingMinutes": 10,
+        "sittingHours": 12,
+        "age": 55,
+        "bmi": 31.5,
+        "familyHistory": true
+      },
+      "expectedResults": {
+        "activityLevel": "low",
+        "riskLevel": "high",
+        "meetsGuidelines": false
+      }
+    },
+    "moderateActivity": {
+      "name": "Moderate Activity User",
+      "data": {
+        "vigorousDays": 0,
+        "vigorousMinutes": 0,
+        "moderateDays": 4,
+        "moderateMinutes": 35,
+        "walkingDays": 5,
+        "walkingMinutes": 25,
+        "sittingHours": 7,
+        "age": 42,
+        "bmi": 26.5,
+        "familyHistory": false
+      },
+      "expectedResults": {
+        "activityLevel": "moderate",
+        "meetsGuidelines": true
+      }
+    },
+    "athlete": {
+      "name": "Professional Athlete",
+      "data": {
+        "vigorousDays": 6,
+        "vigorousMinutes": 90,
+        "moderateDays": 7,
+        "moderateMinutes": 60,
+        "walkingDays": 7,
+        "walkingMinutes": 45,
+        "sittingHours": 2,
+        "age": 28,
+        "bmi": 21.5,
+        "familyHistory": false
+      },
+      "expectedResults": {
+        "activityLevel": "high",
+        "riskLevel": "low",
+        "meetsGuidelines": true
+      }
+    },
+    "sedentary": {
+      "name": "Sedentary Office Worker",
+      "data": {
+        "vigorousDays": 0,
+        "vigorousMinutes": 0,
+        "moderateDays": 0,
+        "moderateMinutes": 0,
+        "walkingDays": 1,
+        "walkingMinutes": 10,
+        "sittingHours": 14,
+        "age": 45,
+        "bmi": 32,
+        "familyHistory": true
+      },
+      "expectedResults": {
+        "activityLevel": "low",
+        "riskLevel": "high",
+        "meetsGuidelines": false
+      }
+    },
+    "noBmi": {
+      "name": "User Without BMI",
+      "data": {
+        "vigorousDays": 3,
+        "vigorousMinutes": 30,
+        "moderateDays": 3,
+        "moderateMinutes": 30,
+        "walkingDays": 4,
+        "walkingMinutes": 25,
+        "sittingHours": 6.5,
+        "age": 40,
+        "familyHistory": false
+      },
+      "expectedResults": {
+        "meetsGuidelines": true
+      }
+    }
+  }
+}
