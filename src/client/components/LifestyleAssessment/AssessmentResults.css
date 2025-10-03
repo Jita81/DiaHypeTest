@@ -1,0 +1,148 @@
+.assessment-results {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.results-header h2 {
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.results-date {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Overall Score */
+.overall-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  border: 3px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+}
+
+.score-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+
+.score-inner {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-value {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.score-label {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.score-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.rating-emoji {
+  font-size: 2rem;
+}
+
+.rating-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Category Scores */
+.category-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Recommendations */
+.recommendations-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.recommendations-section h3 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* Actions */
+.results-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .score-circle {
+    width: 160px;
+    height: 160px;
+  }
+
+  .score-inner {
+    width: 130px;
+    height: 130px;
+  }
+
+  .score-value {
+    font-size: 2.5rem;
+  }
+
+  .score-label {
+    font-size: 1rem;
+  }
+
+  .rating-text {
+    font-size: 1.25rem;
+  }
+
+  .category-scores {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+}
