@@ -1,0 +1,404 @@
+/**
+ * Results component styles.
+ */
+
+.results {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-2xl);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.results-header h2 {
+  color: var(--color-primary);
+}
+
+/* Result Cards Grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.result-card {
+  background-color: var(--color-bg);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border-top: 4px solid;
+}
+
+.result-card h3 {
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-size-xl);
+}
+
+/* Risk Card */
+.risk-card {
+  border-top-color: var(--color-info);
+}
+
+.risk-card.risk-low {
+  border-top-color: var(--color-risk-low);
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.05), var(--color-bg));
+}
+
+.risk-card.risk-moderate {
+  border-top-color: var(--color-risk-moderate);
+  background: linear-gradient(to bottom, rgba(245, 158, 11, 0.05), var(--color-bg));
+}
+
+.risk-card.risk-high {
+  border-top-color: var(--color-risk-high);
+  background: linear-gradient(to bottom, rgba(249, 115, 22, 0.05), var(--color-bg));
+}
+
+.risk-card.risk-very-high {
+  border-top-color: var(--color-risk-very-high);
+  background: linear-gradient(to bottom, rgba(239, 68, 68, 0.05), var(--color-bg));
+}
+
+.risk-indicator {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.risk-level-badge {
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.risk-low .risk-level-badge {
+  background-color: var(--color-risk-low);
+  color: white;
+}
+
+.risk-moderate .risk-level-badge {
+  background-color: var(--color-risk-moderate);
+  color: white;
+}
+
+.risk-high .risk-level-badge {
+  background-color: var(--color-risk-high);
+  color: white;
+}
+
+.risk-very-high .risk-level-badge {
+  background-color: var(--color-risk-very-high);
+  color: white;
+}
+
+.risk-score {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.risk-description {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Activity Card */
+.activity-card {
+  border-top-color: var(--color-info);
+}
+
+.activity-card.activity-high {
+  border-top-color: var(--color-activity-high);
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.05), var(--color-bg));
+}
+
+.activity-card.activity-moderate {
+  border-top-color: var(--color-activity-moderate);
+  background: linear-gradient(to bottom, rgba(59, 130, 246, 0.05), var(--color-bg));
+}
+
+.activity-card.activity-low {
+  border-top-color: var(--color-activity-low);
+  background: linear-gradient(to bottom, rgba(245, 158, 11, 0.05), var(--color-bg));
+}
+
+.activity-indicator {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.activity-level-badge {
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.activity-high .activity-level-badge {
+  background-color: var(--color-activity-high);
+  color: white;
+}
+
+.activity-moderate .activity-level-badge {
+  background-color: var(--color-activity-moderate);
+  color: white;
+}
+
+.activity-low .activity-level-badge {
+  background-color: var(--color-activity-low);
+  color: white;
+}
+
+.met-minutes {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.who-guidelines {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.guideline-met {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.guideline-not-met {
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+/* Benefit Card */
+.benefit-card {
+  border-top-color: var(--color-success);
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.05), var(--color-bg));
+}
+
+.benefit-indicator {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.benefit-percentage {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--color-success);
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+}
+
+.benefit-indicator p {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.benefit-note {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Metrics Section */
+.metrics-section {
+  background-color: var(--color-bg);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.metrics-section h3 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-primary);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-primary);
+}
+
+.metric-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.metric-sub {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Factors Section */
+.factors-section {
+  background-color: var(--color-bg);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.factors-section h3 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-primary);
+}
+
+.factors-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.factor-item {
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-info);
+}
+
+.factor-item strong {
+  color: var(--color-primary);
+}
+
+/* Recommendations Section */
+.recommendations-section {
+  background-color: var(--color-bg);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.recommendations-section h3 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-primary);
+}
+
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.recommendation-item {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-success);
+  align-items: flex-start;
+}
+
+.recommendation-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.recommendation-item p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Info Section */
+.info-section {
+  background-color: var(--color-bg-tertiary);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-info);
+}
+
+.info-section h3 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.info-card {
+  background-color: var(--color-bg);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card h4 {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-primary);
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 768px) {
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit-percentage {
+    font-size: 3rem;
+  }
+}
