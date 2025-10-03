@@ -1,0 +1,194 @@
+{
+  "version": "1.0",
+  "test_framework": "Jest (backend/frontend) + Playwright (E2E)",
+  "project_name": "Lifestyle Assessment Component",
+  "description": "Comprehensive test suite for fullstack lifestyle assessment application",
+  
+  "test_locations": {
+    "backend": "tests/backend/",
+    "frontend": "tests/frontend/",
+    "integration": "tests/backend/test_integration_fullstack.test.js",
+    "e2e": "tests/e2e/"
+  },
+  
+  "test_commands": {
+    "backend_unit": "jest tests/backend/test_*.test.js --testPathIgnorePatterns=integration --coverage",
+    "backend_integration": "jest tests/backend/test_integration_fullstack.test.js --coverage",
+    "frontend_unit": "jest tests/frontend/ --coverage",
+    "e2e": "playwright test tests/e2e/",
+    "e2e_headed": "playwright test tests/e2e/ --headed",
+    "e2e_debug": "playwright test tests/e2e/ --debug",
+    "all_backend": "jest tests/backend/ --coverage",
+    "all_frontend": "jest tests/frontend/ --coverage",
+    "all_unit": "jest --testPathIgnorePatterns=integration --coverage",
+    "all_integration": "jest --testMatch='**/test_integration*.test.js' --coverage",
+    "all_tests": "npm run test:backend && npm run test:frontend && npm run test:e2e",
+    "coverage": "jest --coverage --coverageReporters=json --coverageReporters=lcov --coverageReporters=text",
+    "watch": "jest --watch"
+  },
+  
+  "setup_commands": {
+    "install_dependencies": "npm install",
+    "install_playwright": "npx playwright install --with-deps",
+    "setup_test_env": "npm install && npx playwright install",
+    "start_dev_server": "npm run dev",
+    "start_backend": "npm run dev:server",
+    "start_frontend": "npm run dev:client"
+  },
+  
+  "test_endpoint": {
+    "backend_host": "localhost",
+    "backend_port": 5000,
+    "backend_base_path": "/api",
+    "health_check": "/health",
+    "frontend_host": "localhost",
+    "frontend_port": 5173,
+    "api_base_url": "http://localhost:5000/api"
+  },
+  
+  "coverage_targets": {
+    "backend": {
+      "statements": 80,
+      "branches": 75,
+      "functions": 80,
+      "lines": 80
+    },
+    "frontend": {
+      "statements": 70,
+      "branches": 65,
+      "functions": 70,
+      "lines": 70
+    }
+  },
+  
+  "test_files": {
+    "backend": [
+      "tests/backend/conftest.js",
+      "tests/backend/test_api_routes.test.js",
+      "tests/backend/test_logic_validation.test.js",
+      "tests/backend/test_logic_scoring.test.js",
+      "tests/backend/test_logic_recommendations.test.js",
+      "tests/backend/test_integration_fullstack.test.js",
+      "tests/backend/test_middleware.test.js"
+    ],
+    "frontend": [
+      "tests/frontend/test_utils.js",
+      "tests/frontend/LifestyleAssessment.comprehensive.test.jsx",
+      "tests/frontend/Components.comprehensive.test.jsx"
+    ],
+    "e2e": [
+      "tests/e2e/lifestyle-assessment.e2e.spec.ts",
+      "tests/e2e/playwright.config.ts"
+    ]
+  },
+  
+  "test_metadata": {
+    "generated_at": "2025-10-03T00:00:00.000Z",
+    "implementation_commit": "ca926210b9e28208c21df37956c45f6dbcb8b821",
+    "total_test_files": 11,
+    "estimated_test_count": 250,
+    "frameworks_used": [
+      "Jest",
+      "React Testing Library",
+      "Playwright",
+      "Supertest"
+    ],
+    "coverage_tools": [
+      "Jest Coverage",
+      "Playwright Reports"
+    ]
+  },
+  
+  "test_categories": {
+    "unit_tests": {
+      "description": "Tests for individual functions and components",
+      "files": [
+        "tests/backend/test_logic_validation.test.js",
+        "tests/backend/test_logic_scoring.test.js",
+        "tests/backend/test_logic_recommendations.test.js",
+        "tests/backend/test_middleware.test.js",
+        "tests/frontend/Components.comprehensive.test.jsx"
+      ],
+      "estimated_count": 120
+    },
+    "integration_tests": {
+      "description": "Tests for API endpoints and component integration",
+      "files": [
+        "tests/backend/test_api_routes.test.js",
+        "tests/backend/test_integration_fullstack.test.js",
+        "tests/frontend/LifestyleAssessment.comprehensive.test.jsx"
+      ],
+      "estimated_count": 80
+    },
+    "e2e_tests": {
+      "description": "End-to-end user journey tests",
+      "files": [
+        "tests/e2e/lifestyle-assessment.e2e.spec.ts"
+      ],
+      "estimated_count": 50
+    }
+  },
+  
+  "ci_cd_integration": {
+    "github_actions": {
+      "workflow_file": ".github/workflows/test.yml",
+      "commands": [
+        "npm install",
+        "npm run test:backend",
+        "npm run test:frontend",
+        "npx playwright install --with-deps",
+        "npm run test:e2e"
+      ]
+    },
+    "pre_commit_hooks": {
+      "run_tests": "npm run test:unit",
+      "run_linter": "npm run lint"
+    }
+  },
+  
+  "test_data": {
+    "fixtures_location": "tests/backend/conftest.js, tests/frontend/test_utils.js",
+    "mock_data_available": true,
+    "test_users": false,
+    "test_database": false
+  },
+  
+  "browser_support": {
+    "desktop": ["Chrome", "Firefox", "Safari", "Edge"],
+    "mobile": ["Mobile Chrome", "Mobile Safari"],
+    "viewport_tests": ["375x667", "768x1024", "1920x1080"]
+  },
+  
+  "accessibility_tests": {
+    "keyboard_navigation": true,
+    "screen_reader_support": true,
+    "aria_labels": true,
+    "color_contrast": false,
+    "focus_management": true
+  },
+  
+  "performance_tests": {
+    "load_time_threshold": "3000ms",
+    "interaction_response_threshold": "1000ms",
+    "api_response_threshold": "2000ms"
+  },
+  
+  "documentation": {
+    "test_readme": "README_TESTS.md",
+    "api_docs": "docs/API.md",
+    "contributing": "CONTRIBUTING.md"
+  },
+  
+  "known_limitations": [
+    "E2E tests require both frontend and backend servers to be running",
+    "Some tests may require manual setup of test environment",
+    "Rate limiting tests may be flaky in parallel execution"
+  ],
+  
+  "troubleshooting": {
+    "port_conflicts": "Ensure ports 5000 (backend) and 5173 (frontend) are available",
+    "playwright_install": "Run 'npx playwright install --with-deps' if browsers are missing",
+    "test_timeout": "Increase timeout in jest.config.js or playwright.config.ts if tests fail due to timeout",
+    "coverage_not_generated": "Ensure Jest is configured with coverage reporters in jest.config.js"
+  }
+}
