@@ -1,0 +1,31 @@
+{
+  "name": "sleep-assessment-e2e-tests",
+  "version": "1.0.0",
+  "description": "End-to-end tests for Sleep Assessment Application",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:mobile": "playwright test --project='Mobile Chrome' --project='Mobile Safari'",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install --with-deps"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.1",
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "testing",
+    "e2e",
+    "playwright",
+    "sleep-assessment"
+  ],
+  "author": "Sleep Assessment Team",
+  "license": "MIT"
+}

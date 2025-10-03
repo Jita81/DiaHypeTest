@@ -1,0 +1,42 @@
+[
+  {
+    "name": "optimal_sleep",
+    "duration_hours": 8,
+    "quality_rating": 8,
+    "mood_rating": 8,
+    "energy_level": 8,
+    "notes": "Great night of sleep"
+  },
+  {
+    "name": "insufficient_sleep",
+    "duration_hours": 5,
+    "quality_rating": 4,
+    "mood_rating": 4,
+    "energy_level": 3,
+    "notes": "Couldn't fall asleep"
+  },
+  {
+    "name": "excellent_sleep",
+    "duration_hours": 8.5,
+    "quality_rating": 10,
+    "mood_rating": 10,
+    "energy_level": 10,
+    "notes": "Best sleep in weeks!"
+  },
+  {
+    "name": "average_sleep",
+    "duration_hours": 7,
+    "quality_rating": 6,
+    "mood_rating": 6,
+    "energy_level": 6,
+    "notes": "Normal sleep"
+  },
+  {
+    "name": "poor_quality_sleep",
+    "duration_hours": 8,
+    "quality_rating": 3,
+    "mood_rating": 4,
+    "energy_level": 3,
+    "notes": "Woke up multiple times"
+  }
+]

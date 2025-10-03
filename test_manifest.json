@@ -1,0 +1,242 @@
+{
+  "version": "1.0",
+  "test_framework": "pytest (backend), playwright (frontend)",
+  "generated_at": "2025-10-03T19:30:00Z",
+  
+  "test_locations": {
+    "backend": "tests/backend/",
+    "frontend": "tests/frontend/",
+    "integration": "tests/integration/"
+  },
+  
+  "test_commands": {
+    "backend": "pytest tests/backend/ -v --cov=backend --cov-report=json --cov-report=html --cov-report=term",
+    "backend_unit": "pytest tests/backend/ -v -m unit",
+    "backend_integration": "pytest tests/backend/ -v -m integration",
+    "frontend": "cd tests/frontend && npx playwright test --reporter=json --reporter=html",
+    "frontend_chromium": "cd tests/frontend && npx playwright test --project=chromium",
+    "frontend_firefox": "cd tests/frontend && npx playwright test --project=firefox",
+    "frontend_webkit": "cd tests/frontend && npx playwright test --project=webkit",
+    "frontend_mobile": "cd tests/frontend && npx playwright test --project='Mobile Chrome' --project='Mobile Safari'",
+    "integration": "pytest tests/integration/ -v",
+    "all_backend": "pytest tests/backend/ tests/integration/ -v --cov=backend --cov-report=json",
+    "all": "pytest tests/backend/ tests/integration/ -v --cov=backend && cd tests/frontend && npx playwright test"
+  },
+  
+  "setup_commands": {
+    "install_python_deps": "pip install -r requirements-test.txt",
+    "install_node_deps": "cd tests/frontend && npm install",
+    "install_playwright": "cd tests/frontend && npx playwright install --with-deps",
+    "setup_backend_db": "python -c 'from backend.database import engine, Base; Base.metadata.create_all(bind=engine)'",
+    "setup_all": "pip install -r requirements-test.txt && cd tests/frontend && npm install && npx playwright install --with-deps"
+  },
+  
+  "test_endpoint": {
+    "backend_host": "localhost",
+    "backend_port": 8000,
+    "backend_base_path": "/api",
+    "backend_health_check": "/",
+    "frontend_host": "localhost",
+    "frontend_port": 5173,
+    "frontend_url": "http://localhost:5173"
+  },
+  
+  "coverage_targets": {
+    "backend": 80,
+    "frontend": 70
+  },
+  
+  "test_files": {
+    "backend": [
+      "tests/backend/conftest.py",
+      "tests/backend/test_api_auth.py",
+      "tests/backend/test_api_sleep.py",
+      "tests/backend/test_api_analytics.py",
+      "tests/backend/test_logic_analytics.py"
+    ],
+    "frontend": [
+      "tests/frontend/playwright.config.ts",
+      "tests/frontend/auth.spec.ts",
+      "tests/frontend/dashboard.spec.ts",
+      "tests/frontend/sleep-logging.spec.ts",
+      "tests/frontend/analysis.spec.ts",
+      "tests/frontend/insights.spec.ts"
+    ],
+    "integration": [
+      "tests/integration/test_integration_full_flow.py"
+    ],
+    "page_objects": [
+      "tests/frontend/pages/LoginPage.ts",
+      "tests/frontend/pages/RegisterPage.ts",
+      "tests/frontend/pages/DashboardPage.ts",
+      "tests/frontend/pages/SleepLogPage.ts",
+      "tests/frontend/pages/AnalysisPage.ts",
+      "tests/frontend/pages/InsightsPage.ts"
+    ],
+    "fixtures": [
+      "tests/frontend/fixtures/users.json",
+      "tests/frontend/fixtures/sleep-sessions.json"
+    ]
+  },
+  
+  "test_metadata": {
+    "implementation_commit": "e1c645ade3edd78e176ddfe2c6d6bb8237572b25",
+    "total_test_files": 17,
+    "backend_test_files": 5,
+    "frontend_test_files": 5,
+    "integration_test_files": 1,
+    "page_object_files": 6,
+    "estimated_test_count": {
+      "backend": 80,
+      "frontend": 45,
+      "integration": 10,
+      "total": 135
+    },
+    "test_markers": {
+      "unit": "Unit tests - test individual functions/methods",
+      "integration": "Integration tests - test complete flows"
+    },
+    "browsers_tested": [
+      "chromium",
+      "firefox",
+      "webkit",
+      "Mobile Chrome",
+      "Mobile Safari"
+    ]
+  },
+  
+  "feature_coverage": {
+    "authentication": {
+      "files": ["test_api_auth.py", "auth.spec.ts"],
+      "coverage": [
+        "User registration",
+        "User login",
+        "JWT token validation",
+        "Password validation",
+        "Duplicate email handling",
+        "Invalid credentials handling"
+      ]
+    },
+    "sleep_logging": {
+      "files": ["test_api_sleep.py", "sleep-logging.spec.ts"],
+      "coverage": [
+        "Create sleep session",
+        "Read sleep sessions",
+        "Update sleep session",
+        "Delete sleep session",
+        "Date filtering",
+        "Pagination",
+        "Data validation",
+        "User data isolation"
+      ]
+    },
+    "analytics": {
+      "files": ["test_api_analytics.py", "test_logic_analytics.py", "analysis.spec.ts"],
+      "coverage": [
+        "Sleep statistics calculation",
+        "Trend analysis",
+        "Pattern identification",
+        "Weekday patterns",
+        "Consistency scoring",
+        "Sleep debt calculation",
+        "Chart rendering",
+        "Period selection"
+      ]
+    },
+    "insights": {
+      "files": ["test_api_analytics.py", "test_logic_analytics.py", "insights.spec.ts"],
+      "coverage": [
+        "Health insights generation",
+        "Overall score calculation",
+        "Severity classification",
+        "Recommendations",
+        "Correlation analysis",
+        "Poor sleep detection",
+        "Optimal sleep feedback"
+      ]
+    },
+    "dashboard": {
+      "files": ["dashboard.spec.ts"],
+      "coverage": [
+        "Statistics display",
+        "Recent sessions",
+        "Navigation",
+        "Empty states",
+        "Quick actions"
+      ]
+    },
+    "integration": {
+      "files": ["test_integration_full_flow.py"],
+      "coverage": [
+        "End-to-end user journeys",
+        "CRUD operations",
+        "Data isolation",
+        "Error handling",
+        "Data consistency"
+      ]
+    }
+  },
+  
+  "test_types": {
+    "unit_tests": {
+      "description": "Test individual functions and methods in isolation",
+      "location": "tests/backend/test_logic_*.py",
+      "marker": "@pytest.mark.unit",
+      "count": 35
+    },
+    "api_tests": {
+      "description": "Test API endpoints with mocked database",
+      "location": "tests/backend/test_api_*.py",
+      "marker": "@pytest.mark.unit",
+      "count": 45
+    },
+    "integration_tests": {
+      "description": "Test complete flows across the stack",
+      "location": "tests/integration/",
+      "marker": "@pytest.mark.integration",
+      "count": 10
+    },
+    "e2e_tests": {
+      "description": "End-to-end browser tests with Playwright",
+      "location": "tests/frontend/*.spec.ts",
+      "count": 45
+    },
+    "accessibility_tests": {
+      "description": "Test keyboard navigation and ARIA labels",
+      "location": "tests/frontend/*.spec.ts (Accessibility describe blocks)",
+      "count": 8
+    },
+    "responsive_tests": {
+      "description": "Test responsive design on various viewports",
+      "location": "tests/frontend/*.spec.ts (Responsive/Mobile describe blocks)",
+      "count": 10
+    }
+  },
+  
+  "ci_cd": {
+    "recommended_workflow": ".github/workflows/tests.yml",
+    "parallel_execution": true,
+    "run_on": ["push", "pull_request"],
+    "matrix": {
+      "python_version": ["3.8", "3.9", "3.10", "3.11"],
+      "node_version": ["18", "20"],
+      "os": ["ubuntu-latest"]
+    }
+  },
+  
+  "performance_targets": {
+    "backend_unit_test": "< 1s per test",
+    "backend_integration_test": "< 5s per test",
+    "frontend_e2e_test": "< 30s per test",
+    "total_backend_suite": "< 2 minutes",
+    "total_frontend_suite": "< 10 minutes",
+    "total_suite": "< 15 minutes"
+  },
+  
+  "documentation": {
+    "test_readme": "README_TESTS.md",
+    "contributing": "CONTRIBUTING.md",
+    "api_docs": "backend/README.md",
+    "frontend_docs": "frontend/README.md"
+  }
+}

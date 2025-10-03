@@ -1,0 +1,56 @@
+# Testing dependencies for Sleep Assessment Application
+
+# Core testing frameworks
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-asyncio==0.21.1
+
+# API testing
+fastapi[all]==0.104.1
+httpx==0.25.2
+requests==2.31.0
+
+# Database testing
+sqlalchemy==2.0.23
+sqlite3-to-mysql==2.1.7
+
+# Test data generation
+faker==20.1.0
+factory-boy==3.3.0
+
+# Code quality
+pytest-xdist==3.5.0  # Parallel test execution
+pytest-timeout==2.2.0  # Test timeout handling
+pytest-mock==3.12.0  # Mocking utilities
+
+# Coverage reporting
+coverage==7.3.2
+coverage[toml]==7.3.2
+
+# Production dependencies (needed for testing)
+# These are duplicated from backend/requirements.txt to ensure test environment is complete
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+sqlalchemy==2.0.23
+pydantic==2.5.0
+pydantic[email]==2.5.0
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+numpy==1.26.2
+
+# Optional: Database drivers for other databases
+# psycopg2-binary==2.9.9  # PostgreSQL
+# pymysql==1.1.0  # MySQL
+
+# Development utilities
+ipython==8.18.1  # Better REPL for debugging tests
+ipdb==0.13.13  # Debugger for tests
+
+# Frontend test dependencies (to be installed via npm)
+# These are documented for reference:
+# - @playwright/test (installed via npm in tests/frontend/)
+# - playwright (installed via npm in tests/frontend/)
+
+# Environment management
+python-dotenv==1.0.0
